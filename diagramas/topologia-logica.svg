@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="860" fill="#f7f4ee"/>
+  <style>
+    .borda { stroke: #1e3a32; stroke-width: 2; }
+    .t { font-size: 15px; font-weight: 700; fill: #1c241c; }
+    .s { font-size: 13px; fill: #2c382c; }
+    .mi { font-size: 12px; fill: #3e4c3e; }
+  </style>
+
+  <rect class="borda" x="300" y="24" width="600" height="86" rx="6" fill="#1e3a32"/>
+  <text x="600" y="52" text-anchor="middle" fill="#f6f1e7" font-size="16" font-weight="700">Bloco da empresa 10.10.0.0/16</text>
+  <text x="600" y="74" text-anchor="middle" fill="#f6f1e7" font-size="14">Firewall com uma interface por VLAN</text>
+  <text x="600" y="94" text-anchor="middle" fill="#f0c2b0" font-size="13">O terceiro octeto do endereço é o número da VLAN</text>
+
+  <rect class="borda" x="30" y="140" width="370" height="168" rx="6" fill="#e7f0ea"/>
+  <text class="t" x="48" y="166">VLAN 10 · Dados</text>
+  <text class="s" x="48" y="190">Rede 10.10.10.0/24</text>
+  <text class="s" x="48" y="210">Máscara 255.255.255.0</text>
+  <text class="s" x="48" y="230">Gateway 10.10.10.1</text>
+  <text class="s" x="48" y="250">DHCP 10.10.10.100–200</text>
+  <text class="mi" x="48" y="274">18 computadores, TV e notebooks</text>
+  <text class="mi" x="48" y="292">DNS 10.10.50.10</text>
+
+  <rect class="borda" x="415" y="140" width="370" height="168" rx="6" fill="#e7eef6"/>
+  <text class="t" x="433" y="166">VLAN 20 · Voz</text>
+  <text class="s" x="433" y="190">Rede 10.10.20.0/24</text>
+  <text class="s" x="433" y="210">Máscara 255.255.255.0</text>
+  <text class="s" x="433" y="230">Gateway 10.10.20.1</text>
+  <text class="s" x="433" y="250">DHCP 10.10.20.100–200</text>
+  <text class="mi" x="433" y="274">18 ramais com reserva de IP</text>
+  <text class="mi" x="433" y="292">QoS de voz no switch</text>
+
+  <rect class="borda" x="800" y="140" width="370" height="168" rx="6" fill="#f8efe3"/>
+  <text class="t" x="818" y="166">VLAN 30 · Visitantes</text>
+  <text class="s" x="818" y="190">Rede 10.10.30.0/24</text>
+  <text class="s" x="818" y="210">Máscara 255.255.255.0</text>
+  <text class="s" x="818" y="230">Gateway 10.10.30.1</text>
+  <text class="s" x="818" y="250">DHCP 10.10.30.50–250</text>
+  <text class="mi" x="818" y="274">Somente internet</text>
+  <text class="mi" x="818" y="292">DNS público, sem a intranet</text>
+
+  <rect class="borda" x="30" y="328" width="370" height="168" rx="6" fill="#f3eaf6"/>
+  <text class="t" x="48" y="354">VLAN 40 · IoT</text>
+  <text class="s" x="48" y="378">Rede 10.10.40.0/24</text>
+  <text class="s" x="48" y="398">Máscara 255.255.255.0</text>
+  <text class="s" x="48" y="418">Gateway 10.10.40.1</text>
+  <text class="s" x="48" y="438">Endereços fixos, sem DHCP</text>
+  <text class="mi" x="48" y="462">9 câmeras, NVR e 6 impressoras</text>
+  <text class="mi" x="48" y="480">Câmeras falam com o NVR</text>
+
+  <rect class="borda" x="415" y="328" width="370" height="168" rx="6" fill="#eeeae4"/>
+  <text class="t" x="433" y="354">VLAN 99 · Gerência</text>
+  <text class="s" x="433" y="378">Rede 10.10.99.0/24</text>
+  <text class="s" x="433" y="398">Máscara 255.255.255.0</text>
+  <text class="s" x="433" y="418">Gateway 10.10.99.1</text>
+  <text class="s" x="433" y="438">Endereços fixos</text>
+  <text class="mi" x="433" y="462">Firewall, 2 switches e 4 APs</text>
+  <text class="mi" x="433" y="480">Acesso apenas das estações de TI</text>
+
+  <rect class="borda" x="800" y="328" width="370" height="168" rx="6" fill="#fffdf8"/>
+  <text class="t" x="818" y="354">Regras entre VLANs</text>
+  <text class="s" x="818" y="382">Dados acessa intranet, FTP,</text>
+  <text class="s" x="818" y="402">impressoras e internet.</text>
+  <text class="s" x="818" y="426">Visitantes não entram em</text>
+  <text class="s" x="818" y="446">10.10.0.0/16.</text>
+  <text class="mi" x="818" y="474">IoT não navega à vontade.</text>
+
+  <rect class="borda" x="30" y="520" width="1140" height="310" rx="6" fill="#f8e8e4"/>
+  <text class="t" x="48" y="550">VLAN 50 · Servidores · 10.10.50.0/24 · máscara 255.255.255.0 · gateway 10.10.50.1</text>
+  <text class="s" x="48" y="574">O laboratório Docker reproduz esta sub-rede. Cada serviço é um container com o IP do plano.</text>
+
+  <rect class="borda" x="48" y="600" width="200" height="110" rx="6" fill="#fffdf8"/>
+  <text class="t" x="148" y="632" text-anchor="middle">Servidor</text>
+  <text class="s" x="148" y="656" text-anchor="middle">10.10.50.5</text>
+  <text class="mi" x="148" y="678" text-anchor="middle">arquivos da agência</text>
+  <text class="mi" x="148" y="696" text-anchor="middle">hospeda o Docker</text>
+
+  <rect class="borda" x="268" y="600" width="200" height="110" rx="6" fill="#fffdf8"/>
+  <text class="t" x="368" y="632" text-anchor="middle">DNS</text>
+  <text class="s" x="368" y="656" text-anchor="middle">10.10.50.10</text>
+  <text class="mi" x="368" y="678" text-anchor="middle">dns.nexus.interno</text>
+  <text class="mi" x="368" y="696" text-anchor="middle">BIND</text>
+
+  <rect class="borda" x="488" y="600" width="200" height="110" rx="6" fill="#fffdf8"/>
+  <text class="t" x="588" y="632" text-anchor="middle">DHCP</text>
+  <text class="s" x="588" y="656" text-anchor="middle">10.10.50.11</text>
+  <text class="mi" x="588" y="678" text-anchor="middle">dhcp.nexus.interno</text>
+  <text class="mi" x="588" y="696" text-anchor="middle">dnsmasq</text>
+
+  <rect class="borda" x="708" y="600" width="200" height="110" rx="6" fill="#fffdf8"/>
+  <text class="t" x="808" y="632" text-anchor="middle">Intranet</text>
+  <text class="s" x="808" y="656" text-anchor="middle">10.10.50.20</text>
+  <text class="mi" x="808" y="678" text-anchor="middle">intranet.nexus.interno</text>
+  <text class="mi" x="808" y="696" text-anchor="middle">Nginx</text>
+
+  <rect class="borda" x="928" y="600" width="210" height="110" rx="6" fill="#fffdf8"/>
+  <text class="t" x="1033" y="632" text-anchor="middle">FTP</text>
+  <text class="s" x="1033" y="656" text-anchor="middle">10.10.50.30</text>
+  <text class="mi" x="1033" y="678" text-anchor="middle">ftp.nexus.interno</text>
+  <text class="mi" x="1033" y="696" text-anchor="middle">vsftpd</text>
+
+  <text class="s" x="48" y="750">Estação de teste do laboratório: 10.10.50.100. Ela existe só no Docker, para consultar o DNS, abrir a intranet e baixar o FTP.</text>
+  <text class="s" x="48" y="772">Faixa DHCP do laboratório: 10.10.50.150–180. As faixas reais das VLANs 10, 20 e 30 estão no arquivo de produção.</text>
+  <text class="s" x="48" y="794">Em produção, o firewall faz o relay de DHCP até 10.10.50.11. O Docker não substitui o switch nem o 802.1Q.</text>
+</svg>

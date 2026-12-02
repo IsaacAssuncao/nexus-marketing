@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acesso à rede — Nexus Marketing</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <p class="marca">Nexus Marketing &amp; Co.</p>
+        <h1>Acesso à rede</h1>
+        <p>Guia curto para o colaborador. A configuração do endereço IP das estações fixas é feita pelo TI.</p>
+    </header>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="rede.html">Como acessar a rede</a>
+    </nav>
+    <main>
+        <section class="bloco">
+            <h2>Redes sem fio</h2>
+            <table>
+                <thead>
+                    <tr><th>Nome</th><th>Quem usa</th><th>O que alcança</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nexus-Corp</td><td>Colaboradores</td><td>Intranet, FTP, impressoras e internet</td></tr>
+                    <tr><td>Nexus-Visitantes</td><td>Clientes e visitas</td><td>Somente internet</td></tr>
+                </tbody>
+            </table>
+            <p>A senha de cada rede é entregue pelo TI. O celular de visita não entra na Nexus-Corp.</p>
+        </section>
+        <section class="bloco">
+            <h2>Nomes internos</h2>
+            <table>
+                <thead>
+                    <tr><th>Nome</th><th>Endereço</th><th>Para quê</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>intranet.nexus.interno</td><td>10.10.50.20</td><td>Este portal</td></tr>
+                    <tr><td>ftp.nexus.interno</td><td>10.10.50.30</td><td>Arquivos de campanha</td></tr>
+                    <tr><td>dns.nexus.interno</td><td>10.10.50.10</td><td>Resolução de nomes</td></tr>
+                    <tr><td>servidor.nexus.interno</td><td>10.10.50.5</td><td>Servidor de arquivos da agência</td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="bloco">
+            <h2>Estação fixa (exemplo, Marketing 01)</h2>
+            <ul>
+                <li>Endereço IP: <code>10.10.10.21</code></li>
+                <li>Máscara: <code>255.255.255.0</code></li>
+                <li>Gateway: <code>10.10.10.1</code></li>
+                <li>DNS: <code>10.10.50.10</code></li>
+                <li>Sufixo: <code>nexus.interno</code></li>
+            </ul>
+            <p>Notebooks da equipe recebem esses dados automaticamente por DHCP, na faixa 10.10.10.100–200.</p>
+        </section>
+    </main>
+    <footer>Nexus Digital Solutions Ltda. · Goiânia · Rede interna · VLAN 50</footer>
+</body>
+</html>

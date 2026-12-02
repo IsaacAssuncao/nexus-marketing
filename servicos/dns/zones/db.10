@@ -1,0 +1,29 @@
+$TTL 86400
+$ORIGIN 10.10.10.in-addr.arpa.
+@ IN SOA dns.nexus.interno. admin.nexus.interno. (
+        2026112401 ; serial
+        3600       ; refresh
+        900        ; retry
+        604800     ; expire
+        86400 )    ; minimum
+  IN NS dns.nexus.interno.
+1    IN PTR gw-dados.nexus.interno.
+10   IN PTR pc-rec01.nexus.interno.
+21   IN PTR pc-mkt01.nexus.interno.
+22   IN PTR pc-mkt02.nexus.interno.
+23   IN PTR pc-mkt03.nexus.interno.
+24   IN PTR pc-mkt04.nexus.interno.
+25   IN PTR pc-mkt05.nexus.interno.
+26   IN PTR pc-mkt06.nexus.interno.
+27   IN PTR pc-mkt07.nexus.interno.
+28   IN PTR pc-mkt08.nexus.interno.
+29   IN PTR pc-mkt09.nexus.interno.
+30   IN PTR pc-mkt10.nexus.interno.
+51   IN PTR pc-vid01.nexus.interno.
+52   IN PTR pc-vid02.nexus.interno.
+61   IN PTR pc-est01.nexus.interno.
+71   IN PTR pc-dir01.nexus.interno.
+72   IN PTR pc-dir02.nexus.interno.
+81   IN PTR pc-ti01.nexus.interno.
+82   IN PTR pc-ti02.nexus.interno.
+91   IN PTR tv-reuniao.nexus.interno.

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AED Redes II — Nexus Marketing &amp; Co.</title>
+<style>
+  body {
+    font-family: "Times New Roman", Times, serif;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 22px 72px;
+    color: #1a1a1a;
+    line-height: 1.45;
+    background: #fff;
+    font-size: 16px;
+  }
+  h1, h2, h3, h4 { font-family: "Segoe UI", Calibri, sans-serif; line-height: 1.25; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 20px; margin-top: 2.1em; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  h3 { font-size: 17px; margin-top: 1.4em; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0 16px; }
+  th, td { border: 1px solid #bbb; padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: #f3f3f3; }
+  figure { margin: 14px 0 18px; }
+  figure img { width: 100%; height: auto; border: 1px solid #ddd; background: #fff; }
+  figcaption { font-size: 14px; margin-top: 6px; }
+  pre {
+    background: #f6f6f6;
+    border: 1px solid #e4e4e4;
+    padding: 12px;
+    overflow: auto;
+    font-size: 12.5px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    font-family: Consolas, "Courier New", monospace;
+  }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+  .capa { text-align: center; padding: 48px 12px 24px; }
+  .capa p { margin: 6px 0; }
+  .inst { margin-top: 36px; text-align: left; display: inline-block; }
+  .aviso {
+    background: #f7f4ee;
+    border-left: 4px solid #1e3a32;
+    padding: 10px 14px;
+    margin: 16px 0;
+  }
+  .no-print { font-family: "Segoe UI", Calibri, sans-serif; font-size: 14px; }
+  ol.roteiro li { margin-bottom: 8px; }
+  @page { margin: 1.5cm; }
+  @media print {
+    .no-print { display: none; }
+    .capa { page-break-after: always; }
+    h2, h3 { break-after: avoid; }
+    tr, figure, pre { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<p class="aviso no-print">Para gerar o PDF da entrega: abra este arquivo no navegador e use Ctrl+P → Salvar como PDF. Os diagramas e as evidências entram na impressão.</p>
+
+<section class="capa">
+  <p>PONTIFÍCIA UNIVERSIDADE CATÓLICA DE GOIÁS</p>
+  <p>CURSO DE CIÊNCIA DA COMPUTAÇÃO</p>
+  <p>REDES DE COMPUTADORES II</p>
+  <h1>Projeto de Infraestrutura e Serviços de Redes Corporativas</h1>
+  <p><strong>Nexus Marketing &amp; Co.</strong></p>
+  <p>Nexus Digital Solutions Ltda.</p>
+  <p>Atividade Externa da Disciplina · 30% da N2 · 12 horas-aula</p>
+  <div class="inst">
+    <p>Integrantes:</p>
+    <p>Adryan Gabriel Borges Rocha</p>
+    <p>Arthur Barros de Queiroz</p>
+    <p>Isaac Assunção Almeida</p>
+    <p>Kauan Oliveira Dalat</p>
+    <p>Murillo dos Passos Andrade</p>
+    <p>Professor: Ricardo de Andrade Kratz</p>
+  </div>
+  <p style="margin-top:36px">Goiânia — GO<br>2026</p>
+</section>
+
+<h2>Sumário</h2>
+<ol>
+  <li><a href="#intro">Introdução</a></li>
+  <li><a href="#empresa">Caracterização da empresa</a></li>
+  <li><a href="#necessidade">Necessidades de conectividade</a></li>
+  <li><a href="#fisica">Infraestrutura física</a></li>
+  <li><a href="#logica">Segmentação lógica</a></li>
+  <li><a href="#ip">Plano de endereçamento IP</a></li>
+  <li><a href="#docker">Serviços implementados com Docker</a></li>
+  <li><a href="#reproduzir">Como reproduzir</a></li>
+  <li><a href="#evidencias">Evidências</a></li>
+  <li><a href="#decisoes">Decisões e dificuldades</a></li>
+  <li><a href="#roteiro">Roteiro da apresentação</a></li>
+  <li><a href="#conclusao">Conclusão</a></li>
+</ol>
+
+<h2 id="intro">1. Introdução</h2>
+<p>Este trabalho planeja a rede local da Nexus Marketing &amp; Co. e coloca em funcionamento, com Docker, os serviços de DNS, DHCP, web e FTP. A empresa, os setores, a quantidade de pessoas e o desenho físico vêm do projeto feito em Redes de Computadores I. Esta AED não redesenha a agência do zero: ela fecha o que ficou em aberto naquele projeto, principalmente o endereçamento IP, a segmentação e os serviços que a rede precisa entregar no dia a dia.</p>
+<p>O enunciado pede cinco blocos: caracterização da empresa, esquemas físico e lógico, plano de endereçamento, pelo menos dois serviços TCP/IP em Docker e documentação que permita repetir a solução. O laboratório implementa quatro serviços. DNS e web já cumpririam o mínimo. DHCP e FTP entram porque a agência depende de concessão de endereço e de troca de arquivos de campanha.</p>
+<p>O Docker reproduz a sub-rede dos servidores (<code>10.10.50.0/24</code>). Ele não substitui o switch nem cria as VLANs 802.1Q. Essa divisão está explícita nas seções 5, 7 e 10, para não misturar o que é projeto da rede com o que foi executado no laboratório.</p>
+
+<h2 id="empresa">2. Caracterização da empresa</h2>
+<p><strong>Razão social:</strong> Nexus Digital Solutions Ltda.<br>
+<strong>Nome fantasia:</strong> Nexus Marketing &amp; Co.<br>
+<strong>Local:</strong> Goiânia — GO<br>
+<strong>Segmento:</strong> publicidade, propaganda, desenvolvimento web, marketing digital e produção audiovisual.</p>
+<p>A agência cria sites, campanhas, conteúdo para redes sociais e material de vídeo para empresas de pequeno, médio e grande porte. O trabalho diário depende de arquivo grande, videoconferência, nuvem e comunicação entre as salas. Uma rede lenta ou sem separação entre visitante e equipe atrapalha a operação e expõe material de cliente.</p>
+
+<h3>2.1 Pessoas e setores</h3>
+<p>São 18 colaboradores. A rede foi dimensionada para mais do que isso, porque entram notebooks, celulares e visitas.</p>
+<table>
+  <thead>
+    <tr><th>Setor</th><th>Pessoas</th><th>O que faz</th><th>O que pede da rede</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Recepção</td><td>1</td><td>Atendimento de clientes e fornecedores</td><td>Estação, ramal, impressora, Wi-Fi de visita</td></tr>
+    <tr><td>Marketing</td><td>10</td><td>Campanhas, peças gráficas e redes sociais</td><td>Arquivo, intranet, internet estável</td></tr>
+    <tr><td>Sala de Video Maker</td><td>2</td><td>Edição de vídeo</td><td>Transferência de mídia e baixa latência interna</td></tr>
+    <tr><td>Estúdio de Gravação</td><td>1</td><td>Gravação e transmissão</td><td>Enlace estável, sem disputa com o Wi-Fi de visita</td></tr>
+    <tr><td>Diretoria</td><td>2</td><td>Gestão e relação com clientes</td><td>Sistemas internos e videoconferência</td></tr>
+    <tr><td>TI</td><td>2</td><td>Administração da rede e suporte</td><td>Acesso de gerência aos ativos</td></tr>
+    <tr><td>Sala de Reunião</td><td>—</td><td>Reunião interna e apresentação</td><td>TV, impressora e videoconferência</td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 O que já existe na infraestrutura</h3>
+<p>O inventário abaixo é o do projeto anterior. Ele é a base do endereçamento desta AED. A contagem de câmeras segue o mapa de portas daquele trabalho (9 câmeras instaladas), e não a lista de compras, que previa folga.</p>
+<table>
+  <thead>
+    <tr><th>Item</th><th>Quantidade</th><th>Função na rede</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Computadores</td><td>18</td><td>Um por colaborador</td></tr>
+    <tr><td>Ramais VoIP</td><td>18</td><td>Telefonia interna</td></tr>
+    <tr><td>Impressoras de rede</td><td>6</td><td>Impressão compartilhada</td></tr>
+    <tr><td>Câmeras IP</td><td>9</td><td>Monitoramento, com PoE</td></tr>
+    <tr><td>Access points Wi-Fi 6</td><td>4</td><td>Cobertura da equipe e das visitas</td></tr>
+    <tr><td>Switch core 52 portas</td><td>1</td><td>Concentrador principal, na sala de equipamentos</td></tr>
+    <tr><td>Switch PoE 48 portas</td><td>1</td><td>Câmeras, access points e salas do segundo bloco</td></tr>
+    <tr><td>Firewall</td><td>1</td><td>Borda, NAT e roteamento entre VLANs</td></tr>
+    <tr><td>Servidor Dell PowerEdge T550</td><td>1</td><td>Arquivos da agência e hospedagem dos serviços</td></tr>
+    <tr><td>NVR</td><td>1</td><td>Gravação das câmeras</td></tr>
+    <tr><td>Nobreak</td><td>1</td><td>Rack, servidor e ativos de rede</td></tr>
+    <tr><td>Smart TV da reunião</td><td>1</td><td>Apresentação. Entra na VLAN de dados</td></tr>
+    <tr><td>Link WAN</td><td>1</td><td>Vivo Empresas, 600 Mbps, fibra dedicada</td></tr>
+  </tbody>
+</table>
+
+<h2 id="necessidade">3. Necessidades de conectividade</h2>
+<table>
+  <thead>
+    <tr><th>Necessidade</th><th>Como a rede atende</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>As salas precisam se falar</td><td>Uma rede só, com roteamento entre as VLANs que podem se ver</td></tr>
+    <tr><td>Arquivo de campanha e de vídeo</td><td>Servidor de arquivos em 10.10.50.5 e FTP em 10.10.50.30</td></tr>
+    <tr><td>Página interna com aviso e orientação</td><td>Intranet em intranet.nexus.interno</td></tr>
+    <tr><td>Nome em vez de número IP</td><td>DNS autoritativo da zona nexus.interno</td></tr>
+    <tr><td>Notebook e visita sem configuração manual</td><td>DHCP, com reserva para estação e ramal fixos</td></tr>
+    <tr><td>Telefone sem corte quando alguém baixa vídeo</td><td>VLAN de voz separada, com prioridade no switch</td></tr>
+    <tr><td>Cliente na recepção não pode ver a intranet</td><td>VLAN de visitantes isolada, só com saída para a internet</td></tr>
+    <tr><td>Câmera e impressora fora da rede dos usuários</td><td>VLAN de IoT, com endereço fixo</td></tr>
+    <tr><td>TI administra switch, AP e firewall</td><td>VLAN de gerência, alcançável só pelas estações de TI</td></tr>
+    <tr><td>Crescimento sem renumerar tudo</td><td>Um /24 por VLAN, dentro do bloco 10.10.0.0/16</td></tr>
+  </tbody>
+</table>
+<p>Requisitos de qualidade herdados do projeto anterior e mantidos aqui: topologia em estrela, latência baixa na LAN, cabeamento estruturado com lance horizontal de no máximo 90 metros, nobreak nos ativos centrais e margem de portas nos switches. O acesso de cada pessoa por usuário e senha continua como requisito de implantação (802.1X ou portal no firewall). Ele não é um dos serviços subidos no Docker.</p>
+
+<h2 id="fisica">4. Infraestrutura física</h2>
+<p>A topologia é estrela estendida. O centro fica na sala de equipamentos, em rack 19". A fibra da Vivo chega ao firewall. O firewall liga no switch core por trunk. O switch core liga no switch PoE por duas portas agregadas (LACP), também em trunk. Computadores, ramais, impressoras, câmeras e access points saem desses dois switches.</p>
+<p>A falha de um cabo de estação derruba só aquele ponto. A falha de um switch é o risco que a estrela concentra: por isso os dois switches ficam no mesmo rack, no nobreak, com portas de sobra. O enlace entre eles usa duas portas para não depender de um cabo só.</p>
+
+<figure>
+  <img src="../diagramas/topologia-fisica.svg" alt="Topologia física da rede da Nexus Marketing">
+  <figcaption>Figura 1 — Topologia física. Estrela estendida com firewall na borda e dois switches no rack.</figcaption>
+</figure>
+
+<h3>4.1 Cabeamento e velocidade</h3>
+<p>O lance horizontal é cabo UTP Cat6, conector no padrão T568A em todas as pontas, identificado nas duas extremidades. O limite prático do lance é 90 metros, como pede a norma de cabeamento estruturado. Nesse comprimento, Cat6 opera em 1 Gbps. O projeto anterior citava 10 Gbps nesse mesmo cabo. Este trabalho não adota essa taxa: 10 Gbps em cobre pede distância curta e, em geral, Cat6A. Aqui o acesso da estação, do telefone, da câmera e do servidor é Gigabit. Entre os switches, duas portas de 1 Gbps em LACP.</p>
+<p>Câmera e access point recebem energia pelo cabo de rede (PoE, IEEE 802.3af/at) a partir do switch PoE. O caminho do cabo segue eletrocalha e eletroduto, afastado de circuito elétrico de potência, para reduzir interferência. Depois da crimpagem, a conferência é a já descrita no projeto anterior: continuidade, mapa de fios, comprimento e um ping entre setores.</p>
+
+<h3>4.2 Ocupação das portas</h3>
+<p>A tabela segue o mapa de portas do projeto anterior e acrescenta o endereço IP de cada ponto. Portas em branco continuam reservadas para crescimento. A TV da sala de reunião, que existia no inventário e não tinha porta, ocupa a porta 33 do switch core.</p>
+<table>
+  <thead>
+    <tr><th>Switch</th><th>Portas</th><th>Equipamento</th><th>VLAN</th><th>Endereço</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Core</td><td>1</td><td>Firewall (trunk)</td><td>trunk</td><td>gateways .1 de cada VLAN</td></tr>
+    <tr><td>Core</td><td>2</td><td>Servidor Dell</td><td>50</td><td>10.10.50.5</td></tr>
+    <tr><td>Core</td><td>3</td><td>NVR</td><td>40</td><td>10.10.40.10</td></tr>
+    <tr><td>Core</td><td>4–13</td><td>PCs de Marketing 01 a 10</td><td>10</td><td>10.10.10.21–30</td></tr>
+    <tr><td>Core</td><td>14–23</td><td>Ramais de Marketing 01 a 10</td><td>20</td><td>10.10.20.21–30</td></tr>
+    <tr><td>Core</td><td>24–25</td><td>PCs da Diretoria</td><td>10</td><td>10.10.10.71–72</td></tr>
+    <tr><td>Core</td><td>26–27</td><td>Ramais da Diretoria</td><td>20</td><td>10.10.20.71–72</td></tr>
+    <tr><td>Core</td><td>28</td><td>Impressora da Diretoria</td><td>40</td><td>10.10.40.41</td></tr>
+    <tr><td>Core</td><td>29–30</td><td>Impressoras de Marketing</td><td>40</td><td>10.10.40.42–43</td></tr>
+    <tr><td>Core</td><td>31</td><td>Impressora da Reunião</td><td>40</td><td>10.10.40.44</td></tr>
+    <tr><td>Core</td><td>32</td><td>Access point do Marketing (trunk)</td><td>10, 30, 99</td><td>10.10.99.21</td></tr>
+    <tr><td>Core</td><td>33</td><td>Smart TV da Reunião</td><td>10</td><td>10.10.10.91</td></tr>
+    <tr><td>Core</td><td>34–50</td><td>Reserva</td><td>—</td><td>—</td></tr>
+    <tr><td>Core</td><td>51–52</td><td>LACP para o switch PoE</td><td>trunk</td><td>—</td></tr>
+    <tr><td>PoE</td><td>1–2</td><td>LACP para o switch core</td><td>trunk</td><td>—</td></tr>
+    <tr><td>PoE</td><td>3–4</td><td>PCs de Video Maker</td><td>10</td><td>10.10.10.51–52</td></tr>
+    <tr><td>PoE</td><td>5–6</td><td>Ramais de Video Maker</td><td>20</td><td>10.10.20.51–52</td></tr>
+    <tr><td>PoE</td><td>7</td><td>Impressora de Video Maker</td><td>40</td><td>10.10.40.45</td></tr>
+    <tr><td>PoE</td><td>8</td><td>PC do Estúdio</td><td>10</td><td>10.10.10.61</td></tr>
+    <tr><td>PoE</td><td>9</td><td>Ramal do Estúdio</td><td>20</td><td>10.10.20.61</td></tr>
+    <tr><td>PoE</td><td>10</td><td>PC da Recepção</td><td>10</td><td>10.10.10.10</td></tr>
+    <tr><td>PoE</td><td>11</td><td>Ramal da Recepção</td><td>20</td><td>10.10.20.10</td></tr>
+    <tr><td>PoE</td><td>12</td><td>Impressora da Recepção</td><td>40</td><td>10.10.40.46</td></tr>
+    <tr><td>PoE</td><td>13–14</td><td>PCs de TI</td><td>10</td><td>10.10.10.81–82</td></tr>
+    <tr><td>PoE</td><td>15–16</td><td>Ramais de TI</td><td>20</td><td>10.10.20.81–82</td></tr>
+    <tr><td>PoE</td><td>17</td><td>Access point da Recepção</td><td>10, 30, 99</td><td>10.10.99.22</td></tr>
+    <tr><td>PoE</td><td>18</td><td>Access point do Estúdio</td><td>10, 30, 99</td><td>10.10.99.23</td></tr>
+    <tr><td>PoE</td><td>19</td><td>Access point de TI</td><td>10, 30, 99</td><td>10.10.99.24</td></tr>
+    <tr><td>PoE</td><td>20–28</td><td>Nove câmeras IP</td><td>40</td><td>10.10.40.11–19</td></tr>
+    <tr><td>PoE</td><td>29–48</td><td>Reserva</td><td>—</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>A porta do access point é trunk: a gerência do AP fica na VLAN 99, o SSID Nexus-Corp cai na VLAN 10 e o SSID Nexus-Visitantes cai na VLAN 30. Computador e ramal usam portas separadas, cada uma em modo de acesso, como no mapa anterior (ponto duplo de voz e dados). Não há telefone no meio do caminho do PC.</p>
+
+<h2 id="logica">5. Segmentação lógica</h2>
+<p>O projeto anterior descrevia as VLANs de dois jeitos: em um trecho, cinco redes (dados, voz, visitantes, IoT e gerência); em outro, três (monitoramento, voz e dados). Este trabalho fica com um único desenho. Entram as cinco funções já pedidas e uma sexta, só de servidores. Servidor de DNS, DHCP, intranet e FTP não ficam na mesma rede de broadcast dos computadores.</p>
+<p>Os switches são de camada 2. Quem roteia entre VLANs é o firewall, com uma interface lógica por VLAN no trunk da porta 1. Cada VLAN é um domínio de broadcast. O broadcast de DHCP de um telefone não atravessa para a VLAN dos computadores.</p>
+
+<figure>
+  <img src="../diagramas/topologia-logica.svg" alt="Topologia lógica e plano de VLANs">
+  <figcaption>Figura 2 — Topologia lógica. Seis VLANs dentro do bloco 10.10.0.0/16. O laboratório Docker usa a VLAN 50.</figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr><th>VLAN</th><th>Nome</th><th>Quem entra</th><th>Quem pode falar com ela</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>10</td><td>Dados</td><td>Computadores, TV, notebooks da equipe, SSID Nexus-Corp</td><td>Servidores, impressoras e internet</td></tr>
+    <tr><td>20</td><td>Voz</td><td>Ramais IP</td><td>Saída de voz pela internet. DNS interno. Sem acesso à intranet</td></tr>
+    <tr><td>30</td><td>Visitantes</td><td>SSID Nexus-Visitantes</td><td>Só internet. Bloqueio para 10.10.0.0/16</td></tr>
+    <tr><td>40</td><td>IoT</td><td>Câmeras, NVR e impressoras</td><td>Câmera só com o NVR. Impressora acessível pela VLAN 10</td></tr>
+    <tr><td>50</td><td>Servidores</td><td>Servidor, DNS, DHCP, web e FTP</td><td>VLAN 10 e o próprio firewall. Visitante não entra</td></tr>
+    <tr><td>99</td><td>Gerência</td><td>Firewall, switches e access points</td><td>Apenas os PCs de TI: 10.10.10.81 e 10.10.10.82</td></tr>
+  </tbody>
+</table>
+<p>Na VLAN 20, o switch marca o tráfego de voz com prioridade alta (DSCP EF, valor 46) para a fila de voz não perder para a cópia de vídeo. Isso é configuração de QoS do switch, não um container.</p>
+
+<h2 id="ip">6. Plano de endereçamento IP</h2>
+<p>A agência usa o bloco privado <strong>10.10.0.0/16</strong> (máscara 255.255.0.0), previsto na RFC 1918. Esse bloco não é uma rede única em produção. Ele é o agregado. Dentro dele cabem 256 redes /24. A Nexus usa seis, uma por VLAN.</p>
+<p>A máscara de cada rede operacional é <strong>255.255.255.0</strong> (/24). Sobram 254 endereços de host por VLAN (2<sup>8</sup> − 2). Para uma empresa de 18 pessoas isso é folga de propósito. Endereço privado não é recurso escasso, e um /24 deixa o terceiro octeto livre para identificar a VLAN: VLAN 10 é 10.10.<strong>10</strong>.0/24, VLAN 20 é 10.10.<strong>20</strong>.0/24, e o mesmo vale para 30, 40, 50 e 99. Quem olha o IP sabe a VLAN sem consultar outra tabela.</p>
+<p>O gateway de cada VLAN é o endereço <strong>.1</strong>, na interface do firewall. O broadcast é o <strong>.255</strong>. DNS das redes internas é sempre 10.10.50.10. O sufixo de nome é <code>nexus.interno</code>.</p>
+
+<table>
+  <thead>
+    <tr><th>VLAN</th><th>Rede</th><th>Máscara</th><th>Gateway</th><th>Broadcast</th><th>Uso dos hosts</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>10 Dados</td><td>10.10.10.0/24</td><td>255.255.255.0</td><td>10.10.10.1</td><td>10.10.10.255</td><td>.10–.91 fixos; DHCP .100–.200</td></tr>
+    <tr><td>20 Voz</td><td>10.10.20.0/24</td><td>255.255.255.0</td><td>10.10.20.1</td><td>10.10.20.255</td><td>ramais fixos; DHCP .100–.200</td></tr>
+    <tr><td>30 Visitantes</td><td>10.10.30.0/24</td><td>255.255.255.0</td><td>10.10.30.1</td><td>10.10.30.255</td><td>DHCP .50–.250, sem reserva</td></tr>
+    <tr><td>40 IoT</td><td>10.10.40.0/24</td><td>255.255.255.0</td><td>10.10.40.1</td><td>10.10.40.255</td><td>tudo fixo, sem DHCP</td></tr>
+    <tr><td>50 Servidores</td><td>10.10.50.0/24</td><td>255.255.255.0</td><td>10.10.50.1</td><td>10.10.50.255</td><td>tudo fixo</td></tr>
+    <tr><td>99 Gerência</td><td>10.10.99.0/24</td><td>255.255.255.0</td><td>10.10.99.1</td><td>10.10.99.255</td><td>tudo fixo</td></tr>
+  </tbody>
+</table>
+
+<h3>6.1 Conta de um endereço</h3>
+<p>Estação de Marketing 01: IP 10.10.10.21, máscara 255.255.255.0.</p>
+<p>Rede = IP AND máscara. No último octeto, 21 AND 0 = 0. A rede é 10.10.10.0.</p>
+<p>Broadcast = IP OR o inverso da máscara (0.0.0.255). No último octeto, 21 OR 255 = 255. O broadcast é 10.10.10.255.</p>
+<p>Gateway 10.10.10.1. DNS 10.10.50.10. Para a estação alcançar o DNS, o firewall roteia da VLAN 10 para a VLAN 50. Sem essa rota, o nome intranet.nexus.interno não resolve.</p>
+
+<h3>6.2 Serviços e gateways</h3>
+<table>
+  <thead>
+    <tr><th>Nome</th><th>IP</th><th>Função</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>gw-dados.nexus.interno</td><td>10.10.10.1</td><td>Gateway da VLAN 10</td></tr>
+    <tr><td>gw-voz.nexus.interno</td><td>10.10.20.1</td><td>Gateway da VLAN 20</td></tr>
+    <tr><td>gw-visitantes.nexus.interno</td><td>10.10.30.1</td><td>Gateway da VLAN 30</td></tr>
+    <tr><td>gw-iot.nexus.interno</td><td>10.10.40.1</td><td>Gateway da VLAN 40</td></tr>
+    <tr><td>gw-servidores.nexus.interno</td><td>10.10.50.1</td><td>Gateway da VLAN 50</td></tr>
+    <tr><td>firewall.nexus.interno</td><td>10.10.99.1</td><td>Gerência do firewall</td></tr>
+    <tr><td>servidor.nexus.interno</td><td>10.10.50.5</td><td>Arquivos e hospedagem Docker</td></tr>
+    <tr><td>dns.nexus.interno</td><td>10.10.50.10</td><td>DNS</td></tr>
+    <tr><td>dhcp.nexus.interno</td><td>10.10.50.11</td><td>DHCP</td></tr>
+    <tr><td>intranet.nexus.interno</td><td>10.10.50.20</td><td>Página interna. O nome www aponta para o mesmo IP</td></tr>
+    <tr><td>ftp.nexus.interno</td><td>10.10.50.30</td><td>Transferência de campanhas</td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 Distribuição por setor</h3>
+<p>O último octeto se repete de propósito entre a VLAN de dados e a de voz da mesma pessoa. O PC de Marketing 01 é 10.10.10.21 e o ramal dessa pessoa é 10.10.20.21. Recepção usa .10, vídeo .51 e .52, estúdio .61, diretoria .71 e .72, TI .81 e .82. Impressora e câmera não seguem essa regra: ficam na VLAN 40, em faixas próprias (.11–.19 câmeras, .41–.46 impressoras).</p>
+<table>
+  <thead>
+    <tr><th>Setor</th><th>Dados (VLAN 10)</th><th>Voz (VLAN 20)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Recepção</td><td>10.10.10.10</td><td>10.10.20.10</td></tr>
+    <tr><td>Marketing 01 a 10</td><td>10.10.10.21–30</td><td>10.10.20.21–30</td></tr>
+    <tr><td>Video Maker</td><td>10.10.10.51–52</td><td>10.10.20.51–52</td></tr>
+    <tr><td>Estúdio</td><td>10.10.10.61</td><td>10.10.20.61</td></tr>
+    <tr><td>Diretoria</td><td>10.10.10.71–72</td><td>10.10.20.71–72</td></tr>
+    <tr><td>TI</td><td>10.10.10.81–82</td><td>10.10.20.81–82</td></tr>
+    <tr><td>Sala de Reunião</td><td>10.10.10.91 (TV)</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>Notebook da equipe que não tem reserva cai no DHCP da VLAN 10, de 10.10.10.100 a 10.10.10.200, com concessão de 8 horas. Ramal novo, sem reserva, cai em 10.10.20.100–200, com concessão de 12 horas. Visita cai em 10.10.30.50–250, com concessão de 4 horas e DNS público (1.1.1.1 e 8.8.8.8), de propósito: o visitante não consulta o DNS interno e portanto não aprende o nome da intranet.</p>
+<p>A relação completa, nome por nome, está no final deste documento e na zona <code>servicos/dns/zones/db.nexus.interno</code>.</p>
+
+<h3>6.4 O que cada serviço responde</h3>
+<p><strong>DHCP.</strong> A estação manda um DHCPDISCOVER em broadcast. Esse broadcast morre na VLAN. O firewall, com relay (IP helper) apontando para 10.10.50.11, encaminha o pedido ao dnsmasq e informa de qual rede ele veio. O servidor escolhe a faixa certa, devolve máscara, gateway e DNS, e, se o MAC estiver reservado, devolve o IP fixo daquela estação ou daquele ramal. As reservas estão fora da faixa dinâmica para um notebook novo não ocupar o endereço de um PC.</p>
+<p>Os MACs do arquivo de produção são identificadores planejados. O primeiro octeto é 02, o que marca o endereço como administrado localmente. Na instalação real, troca-se pelo MAC de fábrica e mantém-se o IP. Câmera, impressora, servidor e ativo de rede não passam por DHCP.</p>
+<p><strong>DNS.</strong> O BIND é autoridade de <code>nexus.interno</code> e das zonas reversas de cada /24. Ele responde o nome dos serviços, das estações, dos ramais, das câmeras e dos equipamentos. Para nome de fora da empresa, encaminha a consulta a 1.1.1.1 e 8.8.8.8. O sufixo não é <code>.local</code> porque esse sufixo é do mDNS (RFC 6762) e falha em parte dos sistemas e dentro do Docker.</p>
+<p><strong>Web.</strong> A intranet explica o uso da rede para o colaborador: nomes internos, exemplo de configuração da estação e a separação entre Nexus-Corp e Nexus-Visitantes.</p>
+<p><strong>FTP.</strong> A pasta <code>campanhas</code> guarda briefing e agenda do estúdio. O usuário de laboratório é <code>marketing</code>, senha <code>Nexus2026</code>. Em produção essa senha seria outra, por pessoa. O servidor não aceita anônimo e prende o usuário no próprio diretório.</p>
+
+<h2 id="docker">7. Serviços implementados com Docker</h2>
+<p>Os quatro serviços sobem com Docker Compose no servidor da VLAN 50. No laboratório, cada um é um container com o IP do plano. A estação de teste é outro container, em 10.10.50.100. Ela só existe no Docker: serve para consultar o DNS, abrir a intranet e baixar o arquivo do FTP. Não é um computador da agência.</p>
+<table>
+  <thead>
+    <tr><th>Container</th><th>Imagem base</th><th>IP</th><th>Papel</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>nexus-dns</td><td>Alpine com BIND</td><td>10.10.50.10</td><td>Autoridade de nexus.interno</td></tr>
+    <tr><td>nexus-dhcp</td><td>Alpine com dnsmasq</td><td>10.10.50.11</td><td>DHCP. DNS do dnsmasq fica desligado (porta 0) para não disputar com o BIND</td></tr>
+    <tr><td>nexus-web</td><td>Nginx 1.27</td><td>10.10.50.20</td><td>Intranet. No Windows, também em http://localhost:8080</td></tr>
+    <tr><td>nexus-ftp</td><td>Alpine com vsftpd</td><td>10.10.50.30</td><td>FTP passivo, portas de dados 30000–30009</td></tr>
+    <tr><td>nexus-cliente</td><td>Alpine com dig, curl e Python</td><td>10.10.50.100</td><td>Estação que executa os testes</td></tr>
+  </tbody>
+</table>
+<p>A rede Docker se chama <code>nexus_lab</code>, sub-rede 10.10.50.0/24, gateway 10.10.50.1. Nesse laboratório o .1 é a interface da bridge do Docker, não o firewall Cisco. Os containers se enxergam porque estão na mesma rede de camada 2.</p>
+<p>Há dois arquivos de DHCP, e a diferença importa:</p>
+<ul>
+  <li><code>servicos/dhcp/dnsmasq.lab.conf</code> é o que o container executa. A faixa é 10.10.50.150–180, na única rede que o container possui. Gateway oferecido: 10.10.50.1. DNS oferecido: 10.10.50.10. Domínio: nexus.interno. Concessão de 1 hora.</li>
+  <li><code>servicos/dhcp/dnsmasq.producao.conf</code> é o desenho da agência: faixas das VLANs 10, 20 e 30, opções diferentes para o visitante e a reserva de cada PC e ramal. Ele não sobe no laboratório porque o container não tem interface nessas redes. Em produção, o relay do firewall entrega o pedido com o gateway da VLAN de origem, e o dnsmasq escolhe a faixa por esse endereço.</li>
+</ul>
+
+<h3>7.1 Trechos de configuração</h3>
+<p>Zona direta, início do arquivo <code>servicos/dns/zones/db.nexus.interno</code>:</p>
+<pre>$ORIGIN nexus.interno.
+@ IN SOA dns.nexus.interno. admin.nexus.interno. (
+        2026112401 ; serial
+        3600       ; refresh
+        900        ; retry
+        604800     ; expire
+        86400 )    ; minimum
+  IN NS dns.nexus.interno.
+www      IN A     10.10.50.20
+portal   IN CNAME intranet.nexus.interno.
+intranet IN A     10.10.50.20
+ftp      IN A     10.10.50.30
+dns      IN A     10.10.50.10</pre>
+<p>Zona reversa dos servidores, <code>servicos/dns/zones/db.50</code>. O nome da zona é o IP invertido: 10.10.50.20 vira 20.50.10.10.in-addr.arpa, dentro de <code>50.10.10.in-addr.arpa</code>.</p>
+<pre>20   IN PTR intranet.nexus.interno.
+30   IN PTR ftp.nexus.interno.
+10   IN PTR dns.nexus.interno.</pre>
+<p>DHCP de laboratório:</p>
+<pre>port=0
+dhcp-authoritative
+dhcp-broadcast
+dhcp-range=10.10.50.150,10.10.50.180,255.255.255.0,1h
+dhcp-option=option:router,10.10.50.1
+dhcp-option=option:dns-server,10.10.50.10
+dhcp-option=option:domain-name,nexus.interno</pre>
+<p>DHCP de produção, faixas (as reservas estão no arquivo completo):</p>
+<pre>dhcp-range=set:dados,10.10.10.100,10.10.10.200,255.255.255.0,8h
+dhcp-option=tag:dados,option:router,10.10.10.1
+dhcp-option=tag:dados,option:dns-server,10.10.50.10
+dhcp-option=tag:dados,option:domain-name,nexus.interno
+
+dhcp-range=set:voz,10.10.20.100,10.10.20.200,255.255.255.0,12h
+dhcp-option=tag:voz,option:router,10.10.20.1
+dhcp-option=tag:voz,option:dns-server,10.10.50.10
+
+dhcp-range=set:guest,10.10.30.50,10.10.30.250,255.255.255.0,4h
+dhcp-option=tag:guest,option:router,10.10.30.1
+dhcp-option=tag:guest,option:dns-server,1.1.1.1,8.8.8.8</pre>
+<p>O FTP anuncia o próprio IP no modo passivo (<code>pasv_address=10.10.50.30</code>). Sem isso, o cliente receberia um endereço inalcançável na hora de abrir o canal de dados. O diretório home pertence ao root e não é gravável; o usuário só escreve dentro de <code>campanhas</code>. Isso é o que permite prender o login no diretório sem liberar um diretório gravável na raiz do chroot.</p>
+<p>Dois ajustes existem só por causa do Docker. <code>use_sendfile=NO</code> impede o vsftpd de usar a chamada sendfile, que falha no sistema de arquivos do container e derruba o processo no meio do download. O container do FTP sobe com o perfil seccomp desativado (<code>seccomp:unconfined</code> no Compose), porque o perfil padrão bloqueia uma chamada do vsftpd e o processo morre com código 139. Os outros containers continuam com o perfil normal. A checagem de saúde desse container só verifica se o processo está no ar: abrir a porta 21 a cada poucos segundos também derrubava o vsftpd.</p>
+
+<h2 id="reproduzir">8. Como reproduzir</h2>
+<p>Requisito: Docker Desktop instalado e em execução. Na pasta do projeto:</p>
+<pre>powershell -ExecutionPolicy Bypass -File .\scripts\subir.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\validar.ps1</pre>
+<p>O primeiro comando constrói as imagens e sobe os containers. O segundo roda os testes a partir da estação 10.10.50.100 e grava a saída em <code>docs/evidencias/validacao.txt</code>. Para encerrar: <code>scripts\parar.ps1</code>.</p>
+<p>No navegador do Windows, a intranet abre em <a href="http://localhost:8080">http://localhost:8080</a>. Dentro da rede Docker, o mesmo site é <code>http://intranet.nexus.interno</code>. O nome não resolve no Windows, porque o DNS da empresa está só na rede do laboratório. A porta 8080 do Windows é um encaminhamento para a porta 80 do container web.</p>
+<p>Comandos usados na validação, todos executados dentro do container cliente:</p>
+<pre>dig @10.10.50.10 intranet.nexus.interno A
+dig @10.10.50.10 -x 10.10.50.20
+dig @10.10.50.10 -x 10.10.10.21
+curl -D - http://intranet.nexus.interno/
+curl -u marketing:Nexus2026 ftp://ftp.nexus.interno/campanhas/briefing-campanha.txt</pre>
+<p>O teste de DHCP envia um DHCPDISCOVER em broadcast na rede 10.10.50.0/24 e espera o DHCPOFFER. A estação de teste já tem o IP 10.10.50.100, colocado pelo Docker. O teste não troca esse IP: ele mostra que o servidor oferece endereço, máscara, gateway, DNS e domínio. A faixa oferecida é a do laboratório (10.10.50.150–180), não a da VLAN 10.</p>
+<p>As zonas e o DHCP de produção podem ser regerados com <code>python scripts/gerar_plano.py</code> se um IP mudar. Os arquivos já estão gerados. Não é preciso rodar esse script para subir o laboratório.</p>
+
+<h2 id="evidencias">9. Evidências</h2>
+<p>A saída completa da validação, capturada na estação de teste em 24 de novembro de 2026, está abaixo. Ela mostra resolução direta, resolução reversa, a página web, a listagem e o download FTP, e a oferta DHCP. O endereço oferecido, 10.10.50.163, cai dentro da faixa de laboratório 10.10.50.150–180.</p>
+<figure>
+  <img src="evidencias/intranet.png" alt="Intranet aberta no navegador">
+  <figcaption>Figura 3 — Intranet em funcionamento no navegador do Windows, em http://localhost:8080.</figcaption>
+</figure>
+<figure>
+  <img src="evidencias/rede.png" alt="Página interna de acesso à rede">
+  <figcaption>Figura 4 — Orientação interna: redes sem fio, nomes dos serviços e o endereço da estação de Marketing 01.</figcaption>
+</figure>
+<pre>
+==============================================
+ Validacao dos servicos - Nexus Marketing
+==============================================
+
+[1] Conectividade com o DNS (10.10.50.10)
+PING 10.10.50.10 (10.10.50.10): 56 data bytes
+64 bytes from 10.10.50.10: seq=0 ttl=64 time=0.308 ms
+64 bytes from 10.10.50.10: seq=1 ttl=64 time=0.105 ms
+
+--- 10.10.50.10 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.105/0.206/0.308 ms
+
+[2] Resolucao direta de intranet.nexus.interno
+
+; &lt;&lt;&gt;&gt; DiG 9.18.49 &lt;&lt;&gt;&gt; +norecurse @10.10.50.10 intranet.nexus.interno A
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 65156
+;; flags: qr aa ra; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: a4169c88acef97a8010000006b0573bee88f7b35037a5e18 (good)
+;; QUESTION SECTION:
+;intranet.nexus.interno.		IN	A
+
+;; ANSWER SECTION:
+intranet.nexus.interno.	86400	IN	A	10.10.50.20
+
+;; AUTHORITY SECTION:
+nexus.interno.		86400	IN	NS	dns.nexus.interno.
+
+;; ADDITIONAL SECTION:
+dns.nexus.interno.	86400	IN	A	10.10.50.10
+
+;; Query time: 0 msec
+;; SERVER: 10.10.50.10#53(10.10.50.10) (UDP)
+;; WHEN: Tue Nov 24 11:23:42 UTC 2026
+;; MSG SIZE  rcvd: 129
+
+
+[3] Apelido portal e servico de FTP
+intranet.nexus.interno.
+10.10.50.20
+10.10.50.30
+10.10.50.10
+
+[4] Resolucao reversa
+intranet.nexus.interno.
+pc-mkt01.nexus.interno.
+
+[5] Resolver configurado no container
+10.10.50.20
+
+[6] Pagina web por nome
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Tue, 24 Nov 2026 11:23:42 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 3199
+Last-Modified: Tue, 24 Nov 2026 11:10:34 GMT
+Connection: keep-alive
+ETag: &quot;6b0570aa-c7f&quot;
+Accept-Ranges: bytes
+
+
+Titulo da pagina:
+&lt;title&gt;Intranet — Nexus Marketing&lt;/title&gt;
+
+[7] Segunda pagina da intranet
+HTTP 200
+
+[8] FTP - listagem
+-rw-r--r--    1 1000     1000          183 Nov 24 11:12 agenda-estudio.txt
+-rw-r--r--    1 1000     1000          297 Nov 24 11:12 briefing-campanha.txt
+
+[9] FTP - download do briefing
+Briefing interno — Campanha Verao Nexus
+Cliente ficticio: padaria Sol Nascente
+Peca: filme de 15 segundos e carrossel para redes sociais
+Responsavel: equipe de Marketing
+Arquivos pesados de video continuam neste FTP, na pasta campanhas.
+Nao publicar este material fora da Nexus Marketing.
+
+[10] DHCP Discover na VLAN de laboratorio
+DHCPDISCOVER enviado para 255.255.255.255:67
+xid: 2115543592
+Resposta vinda de 10.10.50.11:67
+xid da resposta: 2115543592
+Endereco oferecido (yiaddr): 10.10.50.163
+siaddr: 10.10.50.11
+Tipo da mensagem: OFFER
+Identificacao do servidor: 10.10.50.11
+Tempo de concessao (s): 3600
+Mascara oferecida: 255.255.255.0
+Dominio oferecido: nexus.interno
+DNS oferecido: 10.10.50.10
+Gateway oferecido: 10.10.50.1
+
+Fim da validacao.
+</pre>
+
+
+<h2 id="decisoes">10. Decisões e dificuldades</h2>
+<ol>
+  <li><strong>Continuar a Nexus, em vez de inventar outra empresa.</strong> O projeto de Redes I já tinha setores, plantas e mapa de portas. Repetir outra empresa jogaria fora esse levantamento. O trabalho desta disciplina é o endereçamento e os serviços em cima dessa base.</li>
+  <li><strong>Uma lista só de VLANs.</strong> O texto anterior ora falava em cinco VLANs, ora em três. Ficaram seis: as cinco funções (dados, voz, visitantes, IoT, gerência) e a rede de servidores. Monitoramento de câmera é a VLAN 40, não uma rede paralela.</li>
+  <li><strong>1 Gbps no acesso, não 10 Gbps.</strong> Cat6 a 100 metros é Gigabit. O número de 10 Gbps do projeto anterior não se sustenta no cabo escolhido.</li>
+  <li><strong>Switch PoE com 48 portas.</strong> A ficha de equipamento do projeto anterior descrevia 24 portas PoE, mas o mapa de portas ocupava um switch de 48. O mapa é o que o endereçamento precisa obedecer, então o switch PoE permanece com 48 portas.</li>
+  <li><strong>Terceiro octeto igual ao número da VLAN, máscara /24.</strong> Fica fácil de operar e de explicar. Não há ganho em quebrar esses /24 em redes menores: o bloco é privado e a empresa não vai esgotar um /16.</li>
+  <li><strong>Sufixo nexus.interno.</strong> <code>.local</code> é reservado ao mDNS. No Docker e em vários sistemas operacionais, nome com <code>.local</code> não chega ao DNS da empresa.</li>
+  <li><strong>Quatro serviços, com papéis separados.</strong> DNS no BIND e DHCP no dnsmasq, em IPs diferentes. O dnsmasq poderia fazer os dois, mas a divisão deixa claro qual processo responde pela porta 53 e qual responde pela porta 67. O dnsmasq de DHCP escuta com <code>port=0</code>, ou seja, não abre DNS.</li>
+  <li><strong>Dois arquivos de DHCP.</strong> O de produção descreve as três VLANs que recebem concessão. O de laboratório só anuncia a faixa da rede em que o container está. Subir o arquivo de produção dentro do container faria o processo ignorar faixas sem interface, e o teste deixaria de provar uma oferta real.</li>
+  <li><strong>Docker não simula o switch.</strong> VLAN 802.1Q, LACP, PoE e QoS ficam no projeto lógico e físico. O que o Docker prova é o serviço: nome, página, arquivo e oferta de IP. Na apresentação, essa frase precisa ser dita com clareza. O gateway .1 do laboratório é a bridge do Docker, não o firewall da figura.</li>
+  <li><strong>FTP passivo com IP explícito, e dois ajustes de container.</strong> O vsftpd precisa anunciar 10.10.50.30 no PASV, senão o canal de dados aponta para um IP inalcançável. Com o sendfile padrão, o download derrubava o processo. Com o seccomp padrão do Docker, o vsftpd nem permanecia no ar (código 139). O laboratório desliga o sendfile e o seccomp só nesse container.</li>
+</ol>
+
+<h2 id="roteiro">11. Roteiro da apresentação</h2>
+<p>Tempo sugerido: 10 a 12 minutos. Todos falam. Um integrante pode operar o computador enquanto os outros explicam. A divisão abaixo serve para um grupo de até cinco pessoas; com menos gente, junta-se os blocos vizinhos.</p>
+<ol class="roteiro">
+  <li><strong>Empresa (cerca de 1 minuto).</strong> Nome, segmento, 18 pessoas, por que a agência precisa de rede estável e de separar visita, telefone, câmera e servidor.</li>
+  <li><strong>Físico (cerca de 2 minutos).</strong> Mostrar a Figura 1. Fibra → firewall → switch core → switch PoE. Estrela: cai um cabo, cai um ponto. Cat6, 1 Gbps, PoE nas câmeras, LACP entre os switches.</li>
+  <li><strong>VLANs e IP (cerca de 3 minutos).</strong> Mostrar a Figura 2. Seis redes /24. Terceiro octeto = VLAN. Gateway .1 no firewall. Exemplo do PC de Marketing 01: 10.10.10.21, máscara 255.255.255.0, gateway 10.10.10.1, DNS 10.10.50.10. Visitante não entra em 10.10.0.0/16.</li>
+  <li><strong>Docker (cerca de 4 minutos).</strong> Subir ou mostrar os containers já no ar. Abrir http://localhost:8080 e a página “Como acessar a rede”. No terminal, mostrar um <code>dig</code> de intranet.nexus.interno, o reverso de 10.10.10.21, o download do briefing por FTP e o DHCPOFFER. Dizer em voz alta: o laboratório é a VLAN 50; o DHCP das outras VLANs está no arquivo de produção e depende do relay do firewall.</li>
+  <li><strong>Decisões (cerca de 1 minuto).</strong> Unificação das VLANs, correção dos 10 Gbps, sufixo nexus.interno, e o que o Docker não faz (não é o switch).</li>
+</ol>
+<p>Perguntas prováveis e a resposta curta:</p>
+<ul>
+  <li><strong>Por que o cliente de teste está na rede dos servidores?</strong> Porque o Docker Desktop do laboratório tem uma rede bridge. O roteamento entre VLANs, na empresa, é função do firewall. O teste prova o serviço, não o trunk.</li>
+  <li><strong>O DHCP entregou IP para a VLAN 10?</strong> Não. Ele ofereceu um endereço da faixa de laboratório, 10.10.50.150–180. A faixa 10.10.10.100–200 está configurada no arquivo de produção.</li>
+  <li><strong>O que acontece se o DNS cair?</strong> A intranet e o FTP continuam no IP, mas o nome para de resolver. Por isso o endereço 10.10.50.10 é fixo e está documentado nas estações.</li>
+  <li><strong>Visitante abre a intranet?</strong> Não deve. A VLAN 30 não roteia para 10.10.0.0/16 e recebe DNS público. Essa regra é do firewall; o container web não enxerga a VLAN 30.</li>
+</ul>
+
+<h2 id="conclusao">12. Conclusão</h2>
+<p>A Nexus Marketing fica com uma rede em estrela, seis VLANs e um plano de endereçamento em que o número da VLAN é o terceiro octeto do IP. Computadores e telefones deixam de dividir o mesmo broadcast. Visita, câmera e gerência dos equipamentos também. Os serviços de que a agência precisa para trabalhar — nome, concessão de endereço, página interna e transferência de campanha — estão implementados em Docker, na sub-rede 10.10.50.0/24, com a configuração e o comando de teste gravados neste projeto.</p>
+<p>O que permanece para a implantação física, fora do laboratório, é a configuração real dos switches, do firewall e dos access points: trunks, relay de DHCP, ACL da VLAN de visitantes e QoS de voz. O laboratório não finge ter feito essa parte. Ele demonstra os serviços que essas VLANs vão usar.</p>
+
+<h2>Referências</h2>
+<ul>
+  <li>DOCKER. Docker Compose documentation. Disponível em: https://docs.docker.com/compose/. Acesso em: 24 nov. 2026.</li>
+  <li>IEEE. IEEE 802.1Q: Bridges and Bridged Networks. New York: IEEE.</li>
+  <li>INTERNET ENGINEERING TASK FORCE. RFC 1918: Address Allocation for Private Internets. 1996.</li>
+  <li>INTERNET ENGINEERING TASK FORCE. RFC 1035: Domain Names — Implementation and Specification. 1987.</li>
+  <li>INTERNET ENGINEERING TASK FORCE. RFC 2131: Dynamic Host Configuration Protocol. 1997.</li>
+  <li>INTERNET ENGINEERING TASK FORCE. RFC 6762: Multicast DNS. 2013.</li>
+  <li>KUROSE, James F.; ROSS, Keith W. Redes de computadores e a internet: uma abordagem top-down. 8. ed. São Paulo: Pearson, 2021.</li>
+  <li>NEXUS MARKETING &amp; CO. Projeto de infraestrutura de rede. Trabalho da disciplina Redes de Computadores I. Pontifícia Universidade Católica de Goiás, 2026.</li>
+  <li>TANENBAUM, Andrew S.; FEAMSTER, Nick; WETHERALL, David J. Redes de computadores. 6. ed. São Paulo: Pearson, 2021.</li>
+</ul>
+
+<h2>Apêndice A — Relação completa de endereços</h2>
+<p>Nomes no domínio nexus.interno. O mesmo conteúdo está na zona DNS.</p>
+<table>
+<thead><tr><th>VLAN</th><th>Endereço IP</th><th>Nome</th><th>Setor</th><th>Função</th></tr></thead>
+<tbody>
+<tr><td>10 Dados</td><td>10.10.10.1</td><td>gw-dados.nexus.interno</td><td>Firewall</td><td>Gateway da VLAN 10</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.1</td><td>gw-voz.nexus.interno</td><td>Firewall</td><td>Gateway da VLAN 20</td></tr>
+<tr><td>30 Visitantes</td><td>10.10.30.1</td><td>gw-visitantes.nexus.interno</td><td>Firewall</td><td>Gateway da VLAN 30</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.1</td><td>gw-iot.nexus.interno</td><td>Firewall</td><td>Gateway da VLAN 40</td></tr>
+<tr><td>50 Servidores</td><td>10.10.50.1</td><td>gw-servidores.nexus.interno</td><td>Firewall</td><td>Gateway da VLAN 50</td></tr>
+<tr><td>99 Gerência</td><td>10.10.99.1</td><td>firewall.nexus.interno</td><td>Firewall</td><td>Gerência do firewall</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.10</td><td>pc-rec01.nexus.interno</td><td>Recepção</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.21</td><td>pc-mkt01.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.22</td><td>pc-mkt02.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.23</td><td>pc-mkt03.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.24</td><td>pc-mkt04.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.25</td><td>pc-mkt05.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.26</td><td>pc-mkt06.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.27</td><td>pc-mkt07.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.28</td><td>pc-mkt08.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.29</td><td>pc-mkt09.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.30</td><td>pc-mkt10.nexus.interno</td><td>Marketing</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.51</td><td>pc-vid01.nexus.interno</td><td>Sala de Video Maker</td><td>Estação de edição</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.52</td><td>pc-vid02.nexus.interno</td><td>Sala de Video Maker</td><td>Estação de edição</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.61</td><td>pc-est01.nexus.interno</td><td>Estúdio de Gravação</td><td>Estação de áudio e vídeo</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.71</td><td>pc-dir01.nexus.interno</td><td>Diretoria</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.72</td><td>pc-dir02.nexus.interno</td><td>Diretoria</td><td>Estação de trabalho</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.81</td><td>pc-ti01.nexus.interno</td><td>TI</td><td>Estação de suporte</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.82</td><td>pc-ti02.nexus.interno</td><td>TI</td><td>Estação de suporte</td></tr>
+<tr><td>10 Dados</td><td>10.10.10.91</td><td>tv-reuniao.nexus.interno</td><td>Sala de Reunião</td><td>Smart TV</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.10</td><td>ramal-rec01.nexus.interno</td><td>Recepção</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.21</td><td>ramal-mkt01.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.22</td><td>ramal-mkt02.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.23</td><td>ramal-mkt03.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.24</td><td>ramal-mkt04.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.25</td><td>ramal-mkt05.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.26</td><td>ramal-mkt06.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.27</td><td>ramal-mkt07.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.28</td><td>ramal-mkt08.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.29</td><td>ramal-mkt09.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.30</td><td>ramal-mkt10.nexus.interno</td><td>Marketing</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.51</td><td>ramal-vid01.nexus.interno</td><td>Sala de Video Maker</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.52</td><td>ramal-vid02.nexus.interno</td><td>Sala de Video Maker</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.61</td><td>ramal-est01.nexus.interno</td><td>Estúdio de Gravação</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.71</td><td>ramal-dir01.nexus.interno</td><td>Diretoria</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.72</td><td>ramal-dir02.nexus.interno</td><td>Diretoria</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.81</td><td>ramal-ti01.nexus.interno</td><td>TI</td><td>Ramal VoIP</td></tr>
+<tr><td>20 Voz</td><td>10.10.20.82</td><td>ramal-ti02.nexus.interno</td><td>TI</td><td>Ramal VoIP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.10</td><td>nvr.nexus.interno</td><td>Sala de Equipamentos</td><td>Gravador de vídeo</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.11</td><td>cam-vid01.nexus.interno</td><td>Sala de Video Maker</td><td>Câmera IP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.12</td><td>cam-vid02.nexus.interno</td><td>Sala de Video Maker</td><td>Câmera IP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.13</td><td>cam-est01.nexus.interno</td><td>Estúdio de Gravação</td><td>Câmera IP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.14</td><td>cam-rec01.nexus.interno</td><td>Recepção</td><td>Câmera IP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.15</td><td>cam-ti01.nexus.interno</td><td>TI</td><td>Câmera IP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.16</td><td>cam-eqp01.nexus.interno</td><td>Sala de Equipamentos</td><td>Câmera IP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.17</td><td>cam-mkt01.nexus.interno</td><td>Marketing</td><td>Câmera IP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.18</td><td>cam-mkt02.nexus.interno</td><td>Marketing</td><td>Câmera IP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.19</td><td>cam-reu01.nexus.interno</td><td>Sala de Reunião</td><td>Câmera IP</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.41</td><td>prn-dir01.nexus.interno</td><td>Diretoria</td><td>Impressora de rede</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.42</td><td>prn-mkt01.nexus.interno</td><td>Marketing</td><td>Impressora de rede</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.43</td><td>prn-mkt02.nexus.interno</td><td>Marketing</td><td>Impressora de rede</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.44</td><td>prn-reu01.nexus.interno</td><td>Sala de Reunião</td><td>Impressora de rede</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.45</td><td>prn-vid01.nexus.interno</td><td>Sala de Video Maker</td><td>Impressora de rede</td></tr>
+<tr><td>40 IoT</td><td>10.10.40.46</td><td>prn-rec01.nexus.interno</td><td>Recepção</td><td>Impressora de rede</td></tr>
+<tr><td>50 Servidores</td><td>10.10.50.5</td><td>servidor.nexus.interno</td><td>Sala de Equipamentos</td><td>Servidor Dell PowerEdge T550</td></tr>
+<tr><td>50 Servidores</td><td>10.10.50.10</td><td>dns.nexus.interno</td><td>Sala de Equipamentos</td><td>Servidor DNS</td></tr>
+<tr><td>50 Servidores</td><td>10.10.50.11</td><td>dhcp.nexus.interno</td><td>Sala de Equipamentos</td><td>Servidor DHCP</td></tr>
+<tr><td>50 Servidores</td><td>10.10.50.20</td><td>intranet.nexus.interno</td><td>Sala de Equipamentos</td><td>Servidor web interno</td></tr>
+<tr><td>50 Servidores</td><td>10.10.50.30</td><td>ftp.nexus.interno</td><td>Sala de Equipamentos</td><td>Servidor FTP</td></tr>
+<tr><td>99 Gerência</td><td>10.10.99.11</td><td>sw-core.nexus.interno</td><td>Sala de Equipamentos</td><td>Switch core 52 portas</td></tr>
+<tr><td>99 Gerência</td><td>10.10.99.12</td><td>sw-poe.nexus.interno</td><td>Sala de Equipamentos</td><td>Switch PoE 48 portas</td></tr>
+<tr><td>99 Gerência</td><td>10.10.99.21</td><td>ap-mkt.nexus.interno</td><td>Marketing</td><td>Access point</td></tr>
+<tr><td>99 Gerência</td><td>10.10.99.22</td><td>ap-rec.nexus.interno</td><td>Recepção</td><td>Access point</td></tr>
+<tr><td>99 Gerência</td><td>10.10.99.23</td><td>ap-est.nexus.interno</td><td>Estúdio de Gravação</td><td>Access point</td></tr>
+<tr><td>99 Gerência</td><td>10.10.99.24</td><td>ap-ti.nexus.interno</td><td>TI</td><td>Access point</td></tr>
+</tbody></table>
+
+
+<h2>Apêndice B — Onde está cada arquivo</h2>
+<table>
+  <thead>
+    <tr><th>Arquivo</th><th>Conteúdo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>docker-compose.yml</td><td>Sobe os cinco containers na rede 10.10.50.0/24</td></tr>
+    <tr><td>servicos/dns/</td><td>BIND, zona direta e zonas reversas</td></tr>
+    <tr><td>servicos/dhcp/dnsmasq.lab.conf</td><td>DHCP executado no laboratório</td></tr>
+    <tr><td>servicos/dhcp/dnsmasq.producao.conf</td><td>DHCP das VLANs 10, 20 e 30, com reservas</td></tr>
+    <tr><td>servicos/web/html/</td><td>Páginas da intranet</td></tr>
+    <tr><td>servicos/ftp/</td><td>vsftpd e os arquivos de campanha</td></tr>
+    <tr><td>servicos/cliente/validar.sh</td><td>Testes de DNS, web, FTP e DHCP</td></tr>
+    <tr><td>diagramas/</td><td>Figuras 1 e 2</td></tr>
+    <tr><td>scripts/subir.ps1, validar.ps1, parar.ps1</td><td>Atalhos para o laboratório no Windows</td></tr>
+    <tr><td>docs/evidencias/validacao.txt</td><td>Saída gravada da última validação</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

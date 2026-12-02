@@ -1,0 +1,6 @@
+﻿NAME            STATUS                   PORTS
+nexus-cliente   Up 5 minutes             
+nexus-dhcp      Up 5 minutes (healthy)   67/udp
+nexus-dns       Up 5 minutes (healthy)   53/tcp, 53/udp
+nexus-ftp       Up 6 seconds (healthy)   21/tcp, 30000-30009/tcp
+nexus-web       Up 5 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp

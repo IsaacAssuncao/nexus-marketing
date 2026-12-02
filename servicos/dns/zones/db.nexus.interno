@@ -1,0 +1,86 @@
+$TTL 86400
+$ORIGIN nexus.interno.
+@ IN SOA dns.nexus.interno. admin.nexus.interno. (
+        2026112401 ; serial
+        3600       ; refresh
+        900        ; retry
+        604800     ; expire
+        86400 )    ; minimum
+  IN NS dns.nexus.interno.
+  IN TXT "DNS interno da Nexus Marketing."
+
+; Apelidos dos serviços
+www     IN A     10.10.50.20
+portal  IN CNAME intranet.nexus.interno.
+arquivos IN A    10.10.50.5
+
+gw-dados         IN A     10.10.10.1       ; Firewall — Gateway da VLAN 10
+gw-voz           IN A     10.10.20.1       ; Firewall — Gateway da VLAN 20
+gw-visitantes    IN A     10.10.30.1       ; Firewall — Gateway da VLAN 30
+gw-iot           IN A     10.10.40.1       ; Firewall — Gateway da VLAN 40
+gw-servidores    IN A     10.10.50.1       ; Firewall — Gateway da VLAN 50
+firewall         IN A     10.10.99.1       ; Firewall — Gerência do firewall
+pc-rec01         IN A     10.10.10.10      ; Recepção — Estação de trabalho
+pc-mkt01         IN A     10.10.10.21      ; Marketing — Estação de trabalho
+pc-mkt02         IN A     10.10.10.22      ; Marketing — Estação de trabalho
+pc-mkt03         IN A     10.10.10.23      ; Marketing — Estação de trabalho
+pc-mkt04         IN A     10.10.10.24      ; Marketing — Estação de trabalho
+pc-mkt05         IN A     10.10.10.25      ; Marketing — Estação de trabalho
+pc-mkt06         IN A     10.10.10.26      ; Marketing — Estação de trabalho
+pc-mkt07         IN A     10.10.10.27      ; Marketing — Estação de trabalho
+pc-mkt08         IN A     10.10.10.28      ; Marketing — Estação de trabalho
+pc-mkt09         IN A     10.10.10.29      ; Marketing — Estação de trabalho
+pc-mkt10         IN A     10.10.10.30      ; Marketing — Estação de trabalho
+pc-vid01         IN A     10.10.10.51      ; Sala de Video Maker — Estação de edição
+pc-vid02         IN A     10.10.10.52      ; Sala de Video Maker — Estação de edição
+pc-est01         IN A     10.10.10.61      ; Estúdio de Gravação — Estação de áudio e vídeo
+pc-dir01         IN A     10.10.10.71      ; Diretoria — Estação de trabalho
+pc-dir02         IN A     10.10.10.72      ; Diretoria — Estação de trabalho
+pc-ti01          IN A     10.10.10.81      ; TI — Estação de suporte
+pc-ti02          IN A     10.10.10.82      ; TI — Estação de suporte
+tv-reuniao       IN A     10.10.10.91      ; Sala de Reunião — Smart TV
+ramal-rec01      IN A     10.10.20.10      ; Recepção — Ramal VoIP
+ramal-mkt01      IN A     10.10.20.21      ; Marketing — Ramal VoIP
+ramal-mkt02      IN A     10.10.20.22      ; Marketing — Ramal VoIP
+ramal-mkt03      IN A     10.10.20.23      ; Marketing — Ramal VoIP
+ramal-mkt04      IN A     10.10.20.24      ; Marketing — Ramal VoIP
+ramal-mkt05      IN A     10.10.20.25      ; Marketing — Ramal VoIP
+ramal-mkt06      IN A     10.10.20.26      ; Marketing — Ramal VoIP
+ramal-mkt07      IN A     10.10.20.27      ; Marketing — Ramal VoIP
+ramal-mkt08      IN A     10.10.20.28      ; Marketing — Ramal VoIP
+ramal-mkt09      IN A     10.10.20.29      ; Marketing — Ramal VoIP
+ramal-mkt10      IN A     10.10.20.30      ; Marketing — Ramal VoIP
+ramal-vid01      IN A     10.10.20.51      ; Sala de Video Maker — Ramal VoIP
+ramal-vid02      IN A     10.10.20.52      ; Sala de Video Maker — Ramal VoIP
+ramal-est01      IN A     10.10.20.61      ; Estúdio de Gravação — Ramal VoIP
+ramal-dir01      IN A     10.10.20.71      ; Diretoria — Ramal VoIP
+ramal-dir02      IN A     10.10.20.72      ; Diretoria — Ramal VoIP
+ramal-ti01       IN A     10.10.20.81      ; TI — Ramal VoIP
+ramal-ti02       IN A     10.10.20.82      ; TI — Ramal VoIP
+nvr              IN A     10.10.40.10      ; Sala de Equipamentos — Gravador de vídeo
+cam-vid01        IN A     10.10.40.11      ; Sala de Video Maker — Câmera IP
+cam-vid02        IN A     10.10.40.12      ; Sala de Video Maker — Câmera IP
+cam-est01        IN A     10.10.40.13      ; Estúdio de Gravação — Câmera IP
+cam-rec01        IN A     10.10.40.14      ; Recepção — Câmera IP
+cam-ti01         IN A     10.10.40.15      ; TI — Câmera IP
+cam-eqp01        IN A     10.10.40.16      ; Sala de Equipamentos — Câmera IP
+cam-mkt01        IN A     10.10.40.17      ; Marketing — Câmera IP
+cam-mkt02        IN A     10.10.40.18      ; Marketing — Câmera IP
+cam-reu01        IN A     10.10.40.19      ; Sala de Reunião — Câmera IP
+prn-dir01        IN A     10.10.40.41      ; Diretoria — Impressora de rede
+prn-mkt01        IN A     10.10.40.42      ; Marketing — Impressora de rede
+prn-mkt02        IN A     10.10.40.43      ; Marketing — Impressora de rede
+prn-reu01        IN A     10.10.40.44      ; Sala de Reunião — Impressora de rede
+prn-vid01        IN A     10.10.40.45      ; Sala de Video Maker — Impressora de rede
+prn-rec01        IN A     10.10.40.46      ; Recepção — Impressora de rede
+servidor         IN A     10.10.50.5       ; Sala de Equipamentos — Servidor Dell PowerEdge T550
+dns              IN A     10.10.50.10      ; Sala de Equipamentos — Servidor DNS
+dhcp             IN A     10.10.50.11      ; Sala de Equipamentos — Servidor DHCP
+intranet         IN A     10.10.50.20      ; Sala de Equipamentos — Servidor web interno
+ftp              IN A     10.10.50.30      ; Sala de Equipamentos — Servidor FTP
+sw-core          IN A     10.10.99.11      ; Sala de Equipamentos — Switch core 52 portas
+sw-poe           IN A     10.10.99.12      ; Sala de Equipamentos — Switch PoE 48 portas
+ap-mkt           IN A     10.10.99.21      ; Marketing — Access point
+ap-rec           IN A     10.10.99.22      ; Recepção — Access point
+ap-est           IN A     10.10.99.23      ; Estúdio de Gravação — Access point
+ap-ti            IN A     10.10.99.24      ; TI — Access point

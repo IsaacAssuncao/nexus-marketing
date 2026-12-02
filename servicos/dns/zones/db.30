@@ -1,0 +1,10 @@
+$TTL 86400
+$ORIGIN 30.10.10.in-addr.arpa.
+@ IN SOA dns.nexus.interno. admin.nexus.interno. (
+        2026112401 ; serial
+        3600       ; refresh
+        900        ; retry
+        604800     ; expire
+        86400 )    ; minimum
+  IN NS dns.nexus.interno.
+1    IN PTR gw-visitantes.nexus.interno.

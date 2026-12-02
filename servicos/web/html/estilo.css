@@ -1,0 +1,113 @@
+:root {
+    --fundo: #f3efe6;
+    --papel: #fffdf8;
+    --tinta: #1c241c;
+    --muted: #5c675c;
+    --verde: #1e3a32;
+    --verde-2: #2f6f5e;
+    --terracota: #c4512f;
+    --linha: #e2d8c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Candara, sans-serif;
+    color: var(--tinta);
+    background: var(--fundo);
+}
+
+a { color: var(--verde-2); }
+
+.topo {
+    background: var(--verde);
+    color: #f6f1e7;
+    padding: 28px 8vw 24px;
+}
+
+.marca {
+    letter-spacing: 0.22em;
+    font-size: 13px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin: 0 0 8px;
+}
+
+.topo h1 {
+    margin: 0 0 8px;
+    font-weight: 600;
+    font-size: 34px;
+}
+
+.topo p { margin: 0; max-width: 640px; line-height: 1.5; }
+
+nav {
+    display: flex;
+    gap: 18px;
+    padding: 12px 8vw;
+    background: #162e28;
+}
+
+nav a {
+    color: #f6f1e7;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover { color: #f0c2b0; }
+
+main { padding: 28px 8vw 64px; max-width: 1100px; }
+
+.aviso {
+    border-left: 4px solid var(--terracota);
+    background: var(--papel);
+    padding: 12px 16px;
+    margin-bottom: 22px;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.cartao {
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    padding: 16px;
+}
+
+.cartao h2, .bloco h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.cartao p, .bloco p, .bloco li { line-height: 1.45; color: var(--muted); }
+
+.cartao strong { color: var(--tinta); }
+
+.bloco {
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    padding: 18px;
+    margin-top: 16px;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--linha); }
+
+th { color: var(--verde); font-weight: 600; }
+
+code {
+    background: #efe7da;
+    padding: 1px 5px;
+    font-family: Consolas, monospace;
+}
+
+footer {
+    padding: 18px 8vw 28px;
+    color: var(--muted);
+    font-size: 14px;
+}

@@ -1,0 +1,90 @@
+name: nexus-aed
+
+services:
+  dns:
+    build: ./servicos/dns
+    container_name: nexus-dns
+    networks:
+      nexus_lab:
+        ipv4_address: 10.10.50.10
+    healthcheck:
+      test: ["CMD", "dig", "+time=2", "+tries=1", "@127.0.0.1", "intranet.nexus.interno", "A"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+      start_period: 5s
+
+  dhcp:
+    build: ./servicos/dhcp
+    container_name: nexus-dhcp
+    cap_add:
+      - NET_ADMIN
+    networks:
+      nexus_lab:
+        ipv4_address: 10.10.50.11
+    healthcheck:
+      test: ["CMD", "pidof", "dnsmasq"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+
+  web:
+    build: ./servicos/web
+    container_name: nexus-web
+    ports:
+      - "8080:80"
+    networks:
+      nexus_lab:
+        ipv4_address: 10.10.50.20
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+
+  ftp:
+    build: ./servicos/ftp
+    container_name: nexus-ftp
+    security_opt:
+      - seccomp:unconfined
+    networks:
+      nexus_lab:
+        ipv4_address: 10.10.50.30
+    healthcheck:
+      test: ["CMD", "pidof", "vsftpd"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+
+  cliente:
+    build: ./servicos/cliente
+    container_name: nexus-cliente
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BIND_SERVICE
+    dns:
+      - 10.10.50.10
+    depends_on:
+      dns:
+        condition: service_healthy
+      dhcp:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+      ftp:
+        condition: service_healthy
+    networks:
+      nexus_lab:
+        ipv4_address: 10.10.50.100
+
+networks:
+  nexus_lab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.50.0/24
+          gateway: 10.10.50.1

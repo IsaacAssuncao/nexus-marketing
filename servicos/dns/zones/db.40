@@ -1,0 +1,26 @@
+$TTL 86400
+$ORIGIN 40.10.10.in-addr.arpa.
+@ IN SOA dns.nexus.interno. admin.nexus.interno. (
+        2026112401 ; serial
+        3600       ; refresh
+        900        ; retry
+        604800     ; expire
+        86400 )    ; minimum
+  IN NS dns.nexus.interno.
+1    IN PTR gw-iot.nexus.interno.
+10   IN PTR nvr.nexus.interno.
+11   IN PTR cam-vid01.nexus.interno.
+12   IN PTR cam-vid02.nexus.interno.
+13   IN PTR cam-est01.nexus.interno.
+14   IN PTR cam-rec01.nexus.interno.
+15   IN PTR cam-ti01.nexus.interno.
+16   IN PTR cam-eqp01.nexus.interno.
+17   IN PTR cam-mkt01.nexus.interno.
+18   IN PTR cam-mkt02.nexus.interno.
+19   IN PTR cam-reu01.nexus.interno.
+41   IN PTR prn-dir01.nexus.interno.
+42   IN PTR prn-mkt01.nexus.interno.
+43   IN PTR prn-mkt02.nexus.interno.
+44   IN PTR prn-reu01.nexus.interno.
+45   IN PTR prn-vid01.nexus.interno.
+46   IN PTR prn-rec01.nexus.interno.

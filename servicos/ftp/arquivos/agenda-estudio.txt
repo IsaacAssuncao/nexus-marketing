@@ -1,0 +1,4 @@
+Estudio — janela de gravacao
+Terca, 14h: locucao da campanha Verao
+Quinta, 10h: entrevista com o cliente
+A sala de edicao puxa o material por ftp://ftp.nexus.interno/campanhas/

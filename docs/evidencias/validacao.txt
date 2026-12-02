@@ -1,0 +1,102 @@
+==============================================
+ Validacao dos servicos - Nexus Marketing
+==============================================
+
+[1] Conectividade com o DNS (10.10.50.10)
+PING 10.10.50.10 (10.10.50.10): 56 data bytes
+64 bytes from 10.10.50.10: seq=0 ttl=64 time=0.308 ms
+64 bytes from 10.10.50.10: seq=1 ttl=64 time=0.105 ms
+
+--- 10.10.50.10 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.105/0.206/0.308 ms
+
+[2] Resolucao direta de intranet.nexus.interno
+
+; <<>> DiG 9.18.49 <<>> +norecurse @10.10.50.10 intranet.nexus.interno A
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 65156
+;; flags: qr aa ra; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: a4169c88acef97a8010000006b0573bee88f7b35037a5e18 (good)
+;; QUESTION SECTION:
+;intranet.nexus.interno.		IN	A
+
+;; ANSWER SECTION:
+intranet.nexus.interno.	86400	IN	A	10.10.50.20
+
+;; AUTHORITY SECTION:
+nexus.interno.		86400	IN	NS	dns.nexus.interno.
+
+;; ADDITIONAL SECTION:
+dns.nexus.interno.	86400	IN	A	10.10.50.10
+
+;; Query time: 0 msec
+;; SERVER: 10.10.50.10#53(10.10.50.10) (UDP)
+;; WHEN: Tue Nov 24 11:23:42 UTC 2026
+;; MSG SIZE  rcvd: 129
+
+
+[3] Apelido portal e servico de FTP
+intranet.nexus.interno.
+10.10.50.20
+10.10.50.30
+10.10.50.10
+
+[4] Resolucao reversa
+intranet.nexus.interno.
+pc-mkt01.nexus.interno.
+
+[5] Resolver configurado no container
+10.10.50.20
+
+[6] Pagina web por nome
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Tue, 24 Nov 2026 11:23:42 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 3199
+Last-Modified: Tue, 24 Nov 2026 11:10:34 GMT
+Connection: keep-alive
+ETag: "6b0570aa-c7f"
+Accept-Ranges: bytes
+
+
+Titulo da pagina:
+<title>Intranet — Nexus Marketing</title>
+
+[7] Segunda pagina da intranet
+HTTP 200
+
+[8] FTP - listagem
+-rw-r--r--    1 1000     1000          183 Nov 24 11:12 agenda-estudio.txt
+-rw-r--r--    1 1000     1000          297 Nov 24 11:12 briefing-campanha.txt
+
+[9] FTP - download do briefing
+Briefing interno — Campanha Verao Nexus
+Cliente ficticio: padaria Sol Nascente
+Peca: filme de 15 segundos e carrossel para redes sociais
+Responsavel: equipe de Marketing
+Arquivos pesados de video continuam neste FTP, na pasta campanhas.
+Nao publicar este material fora da Nexus Marketing.
+
+[10] DHCP Discover na VLAN de laboratorio
+DHCPDISCOVER enviado para 255.255.255.255:67
+xid: 2115543592
+Resposta vinda de 10.10.50.11:67
+xid da resposta: 2115543592
+Endereco oferecido (yiaddr): 10.10.50.163
+siaddr: 10.10.50.11
+Tipo da mensagem: OFFER
+Identificacao do servidor: 10.10.50.11
+Tempo de concessao (s): 3600
+Mascara oferecida: 255.255.255.0
+Dominio oferecido: nexus.interno
+DNS oferecido: 10.10.50.10
+Gateway oferecido: 10.10.50.1
+
+Fim da validacao.
