@@ -1,6 +1,6 @@
-# Como apresentar a AED
+# Roteiro da apresentação
 
-A apresentação é uma conversa de 10 a 12 minutos com o professor. Todos falam. Uma pessoa fica no computador.
+A apresentação dura de 10 a 12 minutos. Todos falam. Uma pessoa fica no computador.
 
 Não existe um PowerPoint à parte. A parte visual são as figuras do PDF `docs/AED-Nexus-Marketing.pdf`. A parte prática é o site e quatro comandos, na mesma apresentação, logo depois das figuras.
 
@@ -14,16 +14,15 @@ Ordem:
 
 ## Antes de entrar na sala
 
-Abra o Docker Desktop e espere ele ficar em execução. Abra o PDF na Figura 1. Abra o navegador em http://localhost:8080. Abra o PowerShell nesta pasta:
+Abra o Docker Desktop e espere ele ficar em execução. Abra o PDF na Figura 1. Abra o navegador em http://localhost:8080. Abra o PowerShell na pasta deste repositório:
 
 ```powershell
-cd "C:\Users\Tatiane\OneDrive\Desktop\AED Redes de Computadores"
 docker compose up -d --wait
 ```
 
 Espere os containers ficarem prontos. Aumente a letra do navegador e do PowerShell.
 
-No dia anterior, rode uma vez o script abaixo. Ele constrói as imagens e demora. Não use esse script na frente do professor.
+No dia anterior, rode uma vez o script abaixo. Ele constrói as imagens e demora. Não use esse script durante a apresentação.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\subir.ps1
@@ -120,7 +119,7 @@ Diga só isto:
 - O acesso é 1 Gbps. Cat6 no lance da mesa não sustenta 10 Gbps.
 - O Docker prova os quatro serviços. Ele não configura switch, cabo nem PoE. Isso continua no projeto físico.
 
-## Se o professor perguntar
+## Se perguntarem
 
 **Por que o teste está na rede dos servidores?** Porque o Docker deste laboratório tem uma rede só, a VLAN 50. Quem liga uma VLAN na outra, na empresa, é o firewall.
 
