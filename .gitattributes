@@ -1,0 +1,6 @@
+*.py linguist-vendored
+docs/** linguist-documentation
+*.pdf linguist-documentation
+*.png linguist-documentation
+*.html linguist-documentation
+*.md linguist-documentation

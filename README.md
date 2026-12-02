@@ -2,7 +2,7 @@
 
 Infraestrutura e serviços de rede da Nexus Digital Solutions Ltda.
 
-O relatório está em [docs/projeto.html](docs/projeto.html). O PDF para entrega está em [docs/AED-Nexus-Marketing.pdf](docs/AED-Nexus-Marketing.pdf). Os diagramas estão em `diagramas/`. Os serviços sobem com Docker Compose.
+O relatório está em [docs/projeto.html](docs/projeto.html). A versão em PDF está em [docs/AED-Nexus-Marketing.pdf](docs/AED-Nexus-Marketing.pdf). Os diagramas estão em `diagramas/`. Os serviços sobem com Docker Compose.
 
 ## O que está implementado
 
